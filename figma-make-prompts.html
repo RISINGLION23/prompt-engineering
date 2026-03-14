@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figma Make Prompt Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:     #0A0A0F;
+  --paper:   #F5F2EB;
+  --paper2:  #EDE9DF;
+  --paper3:  #E4DFCF;
+  --rule:    #D5CEBC;
+  --muted:   #8A8372;
+  --body:    #3D3A30;
+  --accent:  #C8440A;
+  --accent2: #E86030;
+  --blue:    #1A4A7A;
+  --gold:    #A07820;
+  --green:   #2A6040;
+  --serif:   'Instrument Serif', Georgia, serif;
+  --sans:    'Figtree', system-ui, sans-serif;
+  --mono:    'DM Mono', monospace;
+  --sidebar-w: 280px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 50;
+}
+.sidebar-top {
+  padding: 28px 24px 22px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-eyebrow {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 8px;
+}
+.sidebar-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+  color: #fff;
+  font-style: italic;
+}
+.sidebar-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,.38);
+  margin-top: 6px;
+  font-family: var(--mono);
+}
+
+.nav-group { padding: 18px 12px 4px; }
+.nav-group-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+  padding: 0 10px;
+  margin-bottom: 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,.55);
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  transition: all .15s;
+  font-family: var(--sans);
+}
+.nav-item:hover { background: rgba(255,255,255,.06); color: rgba(255,255,255,.85); }
+.nav-item.active { background: rgba(200,68,10,.18); color: #fff; }
+.nav-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.4);
+  font-family: var(--mono);
+  transition: all .15s;
+}
+.nav-item.active .nav-dot {
+  background: var(--accent);
+  color: #fff;
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 10px;
+  color: rgba(255,255,255,.25);
+  font-family: var(--mono);
+  line-height: 1.7;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ── SECTIONS ── */
+.section {
+  display: none;
+  padding: 52px 64px 100px;
+  min-height: 100vh;
+}
+.section.active { display: block; }
+
+/* ── OVERVIEW SECTION ── */
+.overview-hero {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 40px;
+  margin-bottom: 48px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.display-title {
+  font-family: var(--serif);
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  margin-bottom: 18px;
+}
+.display-title em { font-style: italic; color: var(--accent); }
+.lead {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.75;
+}
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.ov-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px 16px 16px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.ov-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--rule);
+  transition: background .2s;
+}
+.ov-card:hover { border-color: var(--muted); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+.ov-card.active::before { background: var(--accent); }
+.ov-card.active { border-color: rgba(200,68,10,.2); }
+.ov-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.ov-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.ov-sub { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rule-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+.rule-card-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.rule-list { display: flex; flex-direction: column; gap: 10px; }
+.rule-item { display: flex; gap: 12px; align-items: flex-start; }
+.rule-icon {
+  width: 20px; height: 20px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-weight: 700;
+}
+.ri-orange { background: rgba(200,68,10,.1); color: var(--accent); }
+.ri-blue   { background: rgba(26,74,122,.1);  color: var(--blue); }
+.ri-green  { background: rgba(42,96,64,.1);   color: var(--green); }
+.ri-gold   { background: rgba(160,120,32,.1); color: var(--gold); }
+.rule-text { font-size: 12px; color: var(--body); line-height: 1.6; }
+.rule-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── PROMPT SECTIONS ── */
+.prompt-header {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+.prompt-number {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.prompt-title {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+.prompt-title em { font-style: italic; color: var(--accent); }
+.prompt-desc { font-size: 15px; color: var(--muted); max-width: 600px; line-height: 1.75; }
+
+/* prompt body */
+.prompt-meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.meta-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-family: var(--mono);
+  letter-spacing: .04em;
+}
+.mp-a { background: rgba(200,68,10,.1); color: var(--accent); }
+.mp-b { background: rgba(26,74,122,.1); color: var(--blue); }
+.mp-c { background: rgba(42,96,64,.1); color: var(--green); }
+.mp-d { background: rgba(160,120,32,.12); color: var(--gold); }
+.mp-e { background: rgba(0,0,0,.06); color: var(--muted); }
+
+/* anatomy cards */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.anatomy-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.anatomy-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.anatomy-num {
+  width: 20px; height: 20px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.anatomy-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.anatomy-body { font-size: 12px; color: var(--body); line-height: 1.7; }
+.anatomy-body strong { color: var(--ink); font-weight: 600; }
+
+/* THE PROMPT BOX */
+.prompt-box {
+  background: var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.prompt-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03);
+}
+.prompt-box-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prompt-box-label::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent2);
+  display: block;
+}
+.copy-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,.35);
+  background: none;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .06em;
+}
+.copy-btn:hover { color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.25); }
+.copy-btn.copied { color: #6fdc8c; border-color: rgba(111,220,140,.3); }
+.prompt-text {
+  padding: 24px 28px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.85;
+  color: rgba(255,255,255,.82);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pt-outcome { color: #fff; font-weight: 600; }
+.pt-brand { color: #ffd88a; }
+.pt-interact { color: #88d4ff; }
+.pt-responsive { color: #a0f0c0; }
+.pt-sections { color: #f0a0c0; }
+.pt-comment { color: rgba(255,255,255,.32); font-style: italic; }
+
+/* checklist */
+.checklist {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.checklist-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  font-family: var(--mono);
+}
+.check-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--body);
+  line-height: 1.5;
+}
+.check-mark {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 9px;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* color palette viz */
+.palette-row { display: flex; gap: 6px; margin-top: 8px; }
+.swatch {
+  flex: 1;
+  height: 28px;
+  border-radius: 4px;
+  position: relative;
+}
+.swatch-label {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* section divider */
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 24px;
+}
+.section-rule::before, .section-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.section-rule-text {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* tone indicator */
+.tone-bar {
+  display: flex;
+  gap: 0;
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+.tone-seg { flex: 1; }
+
+/* typography preview */
+.type-preview {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.type-preview-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.type-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.type-row:last-child { border-bottom: none; }
+.type-name { font-family: var(--mono); font-size: 10px; color: var(--muted); min-width: 80px; }
+.type-sample { color: var(--ink); }
+
+/* state chips */
+.states-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.state-chip {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  background: #fff;
+}
+
+/* legend */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+/* general utils */
+h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 12px; }
+h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); margin-bottom: 10px; }
+p { font-size: 13px; color: var(--body); line-height: 1.75; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mt16 { margin-top: 16px; }
+.mt24 { margin-top: 24px; }
+.mb16 { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════╗ -->
+<!--   SIDEBAR                                         -->
+<!-- ╚══════════════════════════════════════════════╝ -->
+<nav class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-eyebrow">Figma Make</div>
+    <div class="sidebar-title">Prompt<br>Engineer</div>
+    <div class="sidebar-sub">5 prompts · from spec → Figma</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Start here</div>
+    <button class="nav-item active" onclick="show('overview')">
+      <span class="nav-dot">★</span> How these work
+    </button>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">The 5 prompts</div>
+    <button class="nav-item" onclick="show('p1')">
+      <span class="nav-dot">01</span> Multi-step Form
+    </button>
+    <button class="nav-item" onclick="show('p2')">
+      <span class="nav-dot">02</span> Pricing Calculator
+    </button>
+    <button class="nav-item" onclick="show('p3')">
+      <span class="nav-dot">03</span> Search + Filters
+    </button>
+    <button class="nav-item" onclick="show('p4')">
+      <span class="nav-dot">04</span> User Dashboard
+    </button>
+    <button class="nav-item" onclick="show('p5')">
+      <span class="nav-dot">05</span> Auth Flow
+    </button>
+  </div>
+
+  <div class="sidebar-footer">
+    Paste each prompt directly<br>
+    into Figma Make prompt field.<br>
+    Color codes are hex-exact.
+  </div>
+</nav>
+
+<!-- ╔══════════════════════════════════════════════╗ -->
+<!--   MAIN                                            -->
+<!-- ╚══════════════════════════════════════════════╝ -->
+<main class="main">
+
+<!-- ════════════════════════════════════
+     OVERVIEW
+════════════════════════════════════ -->
+<div class="section active" id="s-overview">
+  <div class="overview-hero">
+    <div class="eyebrow">Figma Make · Prompt Engineering</div>
+    <h1 class="display-title">Five specs.<br><em>Five prompts.</em><br>Ready to paste.</h1>
+    <p class="lead">Each prompt converts a frontend architecture specification into a Figma Make instruction that generates a production-quality UI frame — with brand context, interaction states, responsive rules, and section structure pre-loaded.</p>
+  </div>
+
+  <div class="overview-cards mb16">
+    <div class="ov-card active" onclick="show('p1')">
+      <div class="ov-num">Prompt 01</div>
+      <div class="ov-title">Multi-step Form</div>
+      <div class="ov-sub">Wizard · Progress · Validation states</div>
+    </div>
+    <div class="ov-card" onclick="show('p2')">
+      <div class="ov-num">Prompt 02</div>
+      <div class="ov-title">Pricing Calculator</div>
+      <div class="ov-sub">Real-time · Toggle · Breakdown</div>
+    </div>
+    <div class="ov-card" onclick="show('p3')">
+      <div class="ov-num">Prompt 03</div>
+      <div class="ov-title">Search + Filters</div>
+      <div class="ov-sub">Faceted · Sort · Empty states</div>
+    </div>
+    <div class="ov-card" onclick="show('p4')">
+      <div class="ov-num">Prompt 04</div>
+      <div class="ov-title">User Dashboard</div>
+      <div class="ov-sub">Data viz · CRUD · Live indicators</div>
+    </div>
+    <div class="ov-card" onclick="show('p5')">
+      <div class="ov-num">Prompt 05</div>
+      <div class="ov-title">Auth Flow</div>
+      <div class="ov-sub">Login · Signup · Reset · MFA</div>
+    </div>
+  </div>
+
+  <div class="section-rule"><span class="section-rule-text">Prompt anatomy — what each section does</span></div>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-card-label">The 5 required elements</div>
+      <div class="rule-list">
+        <div class="rule-item">
+          <span class="rule-icon ri-orange">1</span>
+          <span class="rule-text"><strong>Outcome first.</strong> Start with what the user achieves, not what Figma draws. "A completed onboarding flow…" not "Design a form with…"</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-blue">2</span>
+          <span class="rule-text"><strong>Brand context.</strong> Exact hex values, font names, spacing units, corner radius, and tonal direction (clinical/warm/editorial).</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-green">3</span>
+          <span class="rule-text"><strong>Interactions specified.</strong> Every hover, click, focus, and scroll behavior named explicitly. Figma Make needs verbs, not nouns.</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-gold">4</span>
+          <span class="rule-text"><strong>Responsive breakpoints.</strong> Mobile (375px), tablet (768px), desktop (1280px) with specific layout changes called out per breakpoint.</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-orange">5</span>
+          <span class="rule-text"><strong>Named sections.</strong> Every distinct UI region (hero, sidebar, CTA) explicitly listed so Figma Make creates named frames, not one blob.</span>
+        </div>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-label">Brand system — used across all prompts</div>
+      <div class="rule-list">
+        <div class="rule-item">
+          <span class="rule-icon ri-blue">C</span>
+          <span class="rule-text"><strong>Primary:</strong> #0D6EDB (electric blue) · <strong>Accent:</strong> #00CAAC (teal) · <strong>Gold:</strong> #F5B000 · <strong>Surface:</strong> #F7F8FA</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-blue">C</span>
+          <span class="rule-text"><strong>Dark:</strong> #080C1A (near-black) · <strong>Text:</strong> #21263A · <strong>Muted:</strong> #676E88 · <strong>Border:</strong> #D4D6DF</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-green">T</span>
+          <span class="rule-text"><strong>Display:</strong> Syne 800 · <strong>Heading:</strong> DM Sans 600 · <strong>Body:</strong> Outfit 400 · <strong>Data:</strong> DM Mono 500</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-gold">S</span>
+          <span class="rule-text"><strong>Radius:</strong> md=8px, lg=12px, xl=16px, pill=9999px · <strong>Grid:</strong> 8px base · <strong>Shadow:</strong> subtle, directional</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon ri-orange">M</span>
+          <span class="rule-text"><strong>Mood:</strong> Precise, intelligent, trustworthy. Clean geometry. Not decorative. Data-forward. "Bloomberg meets Linear."</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROMPT 01 — MULTI-STEP FORM
+════════════════════════════════════ -->
+<div class="section" id="s-p1">
+  <div class="prompt-header">
+    <div class="prompt-number">Figma Make Prompt · 01 of 05</div>
+    <h1 class="prompt-title">Multi-step<br><em>Onboarding Form</em></h1>
+    <p class="prompt-desc">Converts the form wizard state machine into a Figma Make prompt that generates all step states, validation feedback, progress tracking, and the submission flow as individual named frames.</p>
+  </div>
+
+  <div class="prompt-meta-row">
+    <span class="meta-pill mp-a">Wizard · 4 steps</span>
+    <span class="meta-pill mp-b">10 UI states</span>
+    <span class="meta-pill mp-c">Zod validation UI</span>
+    <span class="meta-pill mp-d">Draft persistence</span>
+    <span class="meta-pill mp-e">Mobile-first</span>
+  </div>
+
+  <div class="anatomy-grid">
+    <div class="anatomy-card">
+      <div class="anatomy-label">
+        <span class="anatomy-num">1</span>
+        <span class="anatomy-title">Outcome statement</span>
+      </div>
+      <div class="anatomy-body">A <strong>completed product onboarding flow</strong> that guides a new B2B user through account setup in four linear steps — with clear progress, real-time validation, and a confidence-inspiring review screen before submission.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label">
+        <span class="anatomy-num">2</span>
+        <span class="anatomy-title">Brand context</span>
+      </div>
+      <div class="anatomy-body">Primary <strong>#0D6EDB</strong>, surface <strong>#F7F8FA</strong>, text <strong>#21263A</strong>, error <strong>#DC2626</strong>, success <strong>#1BA362</strong>. Syne 800 for step titles, Outfit 400 for field labels. 8px base grid. 12px card radius. Clinical precision, not playful.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label">
+        <span class="anatomy-num">3</span>
+        <span class="anatomy-title">Interactions</span>
+      </div>
+      <div class="anatomy-body">Inline error appears <strong>on field blur</strong>, not on submit. "Next" button shows <strong>spinner on click</strong>. Step indicators are <strong>clickable when completed</strong>. Progress bar <strong>animates forward</strong> between steps. Success state has <strong>animated checkmark</strong>.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label">
+        <span class="anatomy-num">4</span>
+        <span class="anatomy-title">Responsive behavior</span>
+      </div>
+      <div class="anatomy-body">Desktop 1280px: centered card, 560px max-width, step indicators horizontal. Tablet 768px: full-width card with 24px margin. Mobile 375px: step indicators collapse to "Step 2 of 4" text label, single-column fields.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label">
+        <span class="anatomy-num">5</span>
+        <span class="anatomy-title">Required sections</span>
+      </div>
+      <div class="anatomy-body"><strong>Progress header</strong> with step indicators · <strong>Step body</strong> with labeled fields · <strong>Validation state</strong> (error, success, async-checking) · <strong>Navigation footer</strong> (Back/Next) · <strong>Review screen</strong> · <strong>Success screen</strong></div>
+    </div>
+    <div class="anatomy-card" style="background:#fff8f5;border-color:rgba(200,68,10,.15);">
+      <div class="anatomy-label">
+        <span class="anatomy-num" style="background:var(--accent);">!</span>
+        <span class="anatomy-title">Key Figma Make hints</span>
+      </div>
+      <div class="anatomy-body">Request <strong>component variants</strong> for each field state (default, focused, filled, error, disabled). Ask for the form in a <strong>centered modal overlay</strong> so it's reusable. Name each step frame explicitly.</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1px solid #ccc;"></div> plain text</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff3c0;"></div> brand / colors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0e0ff;"></div> interactions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0ffd8;"></div> responsive</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ffd0e0;"></div> sections</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-box-header">
+      <span class="prompt-box-label">Figma Make prompt — copy &amp; paste directly</span>
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt1')">copy prompt</button>
+    </div>
+    <div class="prompt-text" id="prompt1"><span class="pt-outcome">Design a production-ready multi-step onboarding form that transforms a new B2B SaaS user from zero to fully configured in four guided steps — with zero ambiguity about progress, instant validation feedback, and a review screen that builds confidence before final submission.</span>
+
+<span class="pt-comment">— BRAND CONTEXT —</span>
+<span class="pt-brand">Use a precise, data-forward visual language. Background #F7F8FA, card surface #FFFFFF with 1px border #D4D6DF and 12px border-radius. Primary action color #0D6EDB. Error red #DC2626, success green #1BA362, warning amber #D97706. Typography: "Syne" weight 800 for the step title (32px), "DM Sans" weight 600 for field labels (15px), "Outfit" weight 400 for helper text and descriptions (13px). All spacing on an 8px grid. Shadow: 0 4px 14px rgba(8,12,26,0.10). Mood: the precision of a Bloomberg terminal, the warmth of a thoughtfully designed fintech app. No decorative elements, no gradients.</span>
+
+<span class="pt-comment">— INTERACTIONS —</span>
+<span class="pt-interact">Show all five interaction states for every input field as component variants: Default (placeholder visible), Focused (border #0D6EDB, 3px focus ring rgba(13,110,219,0.25)), Filled (value visible, border #D4D6DF), Error (border #DC2626, red helper text beneath field, shake micro-animation indicator), and Disabled (40% opacity, not-allowed cursor). The "Next" button variant shows a circular spinner replacing the label text during async validation. Step indicator circles show three states: Upcoming (gray ring, number), Active (filled #0D6EDB, white number), Complete (filled #1BA362, checkmark icon) — clicking a Complete indicator jumps back to that step. The progress bar at the top animates width smoothly between steps (transition: width 400ms cubic-bezier(0,0,0.2,1)).</span>
+
+<span class="pt-comment">— RESPONSIVE BEHAVIOR —</span>
+<span class="pt-responsive">Create three frames: Desktop/1280px — form card centered, max-width 560px, step indicators displayed horizontally as numbered circles with connecting lines, two-column field layout for address fields, sticky footer with Back+Next buttons. Tablet/768px — form card full width with 32px horizontal margin, step indicators remain horizontal but labels hidden (icons only), single-column fields, same sticky footer. Mobile/375px — step indicators collapse to a compact "Step 2 of 4" text badge with a thin progress bar beneath it, full-width fields stacked, Back becomes a text link to save space, Next is full-width button pinned to bottom.</span>
+
+<span class="pt-comment">— SECTIONS (name each as a separate Figma frame) —</span>
+<span class="pt-sections">Frame 1 "Form/Step-Active": Progress header with step indicators → Step title + description → Field group (2–4 fields, all states visible as variants) → Helper text row → Navigation footer (Back ghost button left, Next primary button right).
+
+Frame 2 "Form/Step-Validating": Same layout but Next button shows loading spinner, all fields have disabled overlay at 60% opacity, a subtle "Checking availability…" label appears beneath the email field with a tiny spinner icon.
+
+Frame 3 "Form/Step-Error": Step with one or more field error states — red border, error icon in field trailing position, red helper text "Use a valid work email", a red summary banner at top of step listing all errors.
+
+Frame 4 "Form/Review": Read-only summary of all four steps' data in expandable accordion sections. Each section has an "Edit" link (blue, 13px). Primary "Submit" button at bottom in full width.
+
+Frame 5 "Form/Submitting": Review layout with all edit links disabled, Submit button replaced by full-width spinner with "Creating your account…" label.
+
+Frame 6 "Form/Success": Centered layout, animated checkmark in a large teal circle (#00CAAC), headline "You're all set", subtext, and a single CTA button "Go to dashboard".</span></div>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-label">Prompt quality checklist</div>
+    <div class="check-items">
+      <div class="check-item"><span class="check-mark">✓</span> Starts with user outcome, not UI description</div>
+      <div class="check-item"><span class="check-mark">✓</span> Exact hex values for every semantic color</div>
+      <div class="check-item"><span class="check-mark">✓</span> Font names + weights + sizes specified</div>
+      <div class="check-item"><span class="check-mark">✓</span> All interaction states named with behavior</div>
+      <div class="check-item"><span class="check-mark">✓</span> Three breakpoints with specific layout rules</div>
+      <div class="check-item"><span class="check-mark">✓</span> 6 named frames requested individually</div>
+      <div class="check-item"><span class="check-mark">✓</span> Component variants explicitly requested</div>
+      <div class="check-item"><span class="check-mark">✓</span> Animation timing function included</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROMPT 02 — PRICING CALCULATOR
+════════════════════════════════════ -->
+<div class="section" id="s-p2">
+  <div class="prompt-header">
+    <div class="prompt-number">Figma Make Prompt · 02 of 05</div>
+    <h1 class="prompt-title">Dynamic<br><em>Pricing Calculator</em></h1>
+    <p class="prompt-desc">Converts the two-layer pricing state machine into a Figma Make prompt generating plan toggles, quantity controls, real-time price breakdown, coupon state, and the checkout CTA — in all confirmation states.</p>
+  </div>
+
+  <div class="prompt-meta-row">
+    <span class="meta-pill mp-a">Plan toggle</span>
+    <span class="meta-pill mp-b">Quantity slider</span>
+    <span class="meta-pill mp-c">Coupon states</span>
+    <span class="meta-pill mp-d">Estimated vs confirmed</span>
+    <span class="meta-pill mp-e">Price breakdown</span>
+  </div>
+
+  <div class="anatomy-grid">
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">1</span><span class="anatomy-title">Outcome statement</span></div>
+      <div class="anatomy-body">A pricing calculator that lets a B2B buyer instantly see — and trust — exactly what they'll pay before clicking checkout, with no hidden costs and a locked-in price guarantee.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">2</span><span class="anatomy-title">Brand context</span></div>
+      <div class="anatomy-body">Two-column layout on a dark <strong>#080C1A</strong> background. Card surfaces <strong>#10152A</strong>. Active plan highlighted with <strong>#0D6EDB</strong> border. Gold accent <strong>#F5B000</strong> for savings badge. Large price number in DM Mono 700, 56px. The overall aesthetic should feel like a premium SaaS pricing page — Vercel, Linear, Resend.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">3</span><span class="anatomy-title">Interactions</span></div>
+      <div class="anatomy-body">Monthly/Annual <strong>toggle switches</strong> plans with animated price number transition (count-up). Quantity <strong>stepper (+/−) and range slider</strong> both present. Coupon field shows spinner → success checkmark → discount line. Price display shows <strong>"~" prefix and muted color</strong> when estimated, removes when server-confirmed. Checkout button disabled and grayed until price confirmed.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">4</span><span class="anatomy-title">Responsive behavior</span></div>
+      <div class="anatomy-body">Desktop 1280px: two-column (controls left, summary right), sticky price summary panel. Tablet 768px: same two-column but narrower, summary collapses to accordion. Mobile 375px: single column, summary moves below controls, plan cards stack vertically, price summary is a fixed bottom drawer.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">5</span><span class="anatomy-title">Required sections</span></div>
+      <div class="anatomy-body"><strong>Plan selector</strong> (monthly/annual toggle + 3 tier cards) · <strong>Quantity control</strong> (slider + stepper + seats label) · <strong>Add-on toggles</strong> · <strong>Coupon field</strong> (all states) · <strong>Price summary panel</strong> (line items + total) · <strong>Checkout CTA</strong> (disabled/enabled/loading)</div>
+    </div>
+    <div class="anatomy-card" style="background:#fff8f5;border-color:rgba(200,68,10,.15);">
+      <div class="anatomy-label"><span class="anatomy-num" style="background:var(--accent);">!</span><span class="anatomy-title">Key Figma Make hints</span></div>
+      <div class="anatomy-body">Ask Figma Make to show the <strong>price panel in three states</strong> side-by-side: Estimated (tilde prefix, muted), Syncing (spinner beside price), Confirmed (solid, bright). This reveals the state transitions in a single frame.</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1px solid #ccc;"></div> plain text</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff3c0;"></div> brand / colors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0e0ff;"></div> interactions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0ffd8;"></div> responsive</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ffd0e0;"></div> sections</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-box-header">
+      <span class="prompt-box-label">Figma Make prompt — copy &amp; paste directly</span>
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt2')">copy prompt</button>
+    </div>
+    <div class="prompt-text" id="prompt2"><span class="pt-outcome">Design a B2B SaaS pricing calculator that gives a buyer complete cost transparency in real time — so they arrive at the checkout button already confident about what they're paying, rather than surprised by it.</span>
+
+<span class="pt-comment">— BRAND CONTEXT —</span>
+<span class="pt-brand">Dark theme throughout. Page background #080C1A, card surfaces #10152A with 1px border #2A3050 and 12px radius. Primary interactive #0D6EDB, confirmed-price accent #00CAAC (teal). Savings badge background #F5B000 gold, text #2A1C00. Error red #F87171. All text: primary #EEF0F8, secondary #B8BBCA, muted #676E88. Typography: "Syne" 800 for the large price number (56px, letter-spacing -0.04em), "DM Sans" 600 for plan names and section labels, "DM Mono" 500 for all numerical values including line items and totals. Corner radius 8px for inputs and toggles, 12px for cards, 9999px for the plan-switch toggle pill. The aesthetic should evoke precision and premium trust — think Vercel's pricing page or Linear's plan selector, not a colorful marketing landing page.</span>
+
+<span class="pt-comment">— INTERACTIONS —</span>
+<span class="pt-interact">Monthly/Annual toggle: pill-shaped switch with a sliding white thumb (transition: transform 200ms spring). When switching, price numbers animate as if counting up/down (show this with motion blur overlay on the number). Active plan card has 2px solid #0D6EDB border and subtle #1E3A6E background — inactive cards are transparent with #2A3050 border. Quantity stepper: "–" and "+" buttons flank the count, clicking disables the respective button at the boundary (min=1, max=500). Range slider thumb is #0D6EDB, 18px circle with white border. Coupon input field: show four variants side-by-side — Empty (placeholder "Enter coupon code"), Loading (tiny spinner right-aligned inside field), Valid (green checkmark, field border #3DC47A, discount line appears in summary), Invalid (red X icon, red border, "Code not valid" beneath). Price total: "Estimated" state shows "~$2,607" in #676E88 muted with a tiny sync spinner beside it; "Confirmed" state shows "$2,607/mo" in full brightness #EEF0F8 with a small green dot. Checkout button: disabled state is 40% opacity with "Confirming price…" label; enabled state is full #0D6EDB with arrow icon.</span>
+
+<span class="pt-comment">— RESPONSIVE BEHAVIOR —</span>
+<span class="pt-responsive">Desktop/1280px: Two-column layout, ratio 60/40. Left column: billing toggle → plan cards (3 horizontal) → quantity controls → add-on toggles. Right column: sticky price summary card that stays in viewport while left column scrolls. Plan cards arranged horizontally with equal width. Desktop frame is 1280px wide, 900px tall. Tablet/768px: same two-column but plan cards stack 1-column with horizontal plan toggle replacing the card group. Right summary column becomes an accordion "Expand price breakdown ↓" that opens below. Mobile/375px: fully single-column stack. Plan cards remain vertical. Summary panel collapses into a fixed bottom bar showing only the total price, with a "Breakdown ↑" tap handle that slides up a drawer overlay with the full line items.</span>
+
+<span class="pt-comment">— SECTIONS —</span>
+<span class="pt-sections">Frame 1 "Pricing/Desktop-Default": Full page 1280×900. Left: plan toggle (Monthly selected) → three plan cards (Starter/Pro/Enterprise) with Pro card highlighted → Quantity section (slider + stepper showing "12 seats") → Add-ons (3 toggles: SSO, Priority Support, Analytics). Right sticky panel: Plan line item, Quantity multiplier, subtotal, Tax (estimated), Coupon field, Total in large Syne type, Checkout button.
+
+Frame 2 "Pricing/State-Estimated": Close-up of the right summary panel showing the Estimated price state — "~$2,607" in muted gray with sync spinner, Checkout button disabled with "Confirming price…" label, subtle "Prices are estimated until confirmed" caption in 11px.
+
+Frame 3 "Pricing/State-Confirmed": Same panel, price now shows "$2,607/mo" in bright white with a 8px green dot left of it, Checkout button fully enabled with blue background and "Proceed to checkout →" label.
+
+Frame 4 "Pricing/Coupon-States": Horizontal strip showing all four coupon field states (Empty, Loading, Valid with discount line, Invalid with error) — useful as a Figma component variants reference frame.
+
+Frame 5 "Pricing/Mobile-375": Single column layout with fixed bottom bar. Show the bottom bar in both collapsed state (just the total) and the slide-up drawer open state (full breakdown).</span></div>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-label">Prompt quality checklist</div>
+    <div class="check-items">
+      <div class="check-item"><span class="check-mark">✓</span> Outcome frames buyer confidence, not UI features</div>
+      <div class="check-item"><span class="check-mark">✓</span> Dark mode palette with exact dark-mode hex values</div>
+      <div class="check-item"><span class="check-mark">✓</span> DM Mono called out for number rendering</div>
+      <div class="check-item"><span class="check-mark">✓</span> All 4 coupon states explicitly described</div>
+      <div class="check-item"><span class="check-mark">✓</span> Estimated vs. Confirmed price states distinct</div>
+      <div class="check-item"><span class="check-mark">✓</span> Three breakpoints including mobile bottom drawer</div>
+      <div class="check-item"><span class="check-mark">✓</span> 5 named frames with dimensions specified</div>
+      <div class="check-item"><span class="check-mark">✓</span> Reference aesthetic (Vercel, Linear) included</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROMPT 03 — SEARCH + FILTERS
+════════════════════════════════════ -->
+<div class="section" id="s-p3">
+  <div class="prompt-header">
+    <div class="prompt-number">Figma Make Prompt · 03 of 05</div>
+    <h1 class="prompt-title">Search +<br><em>Faceted Filters</em></h1>
+    <p class="prompt-desc">Converts the most stateful component in the system — with 10 distinct result states, URL-synced filters, sort controls, and three empty states — into a single Figma Make brief that generates a complete search UI.</p>
+  </div>
+
+  <div class="prompt-meta-row">
+    <span class="meta-pill mp-a">Faceted sidebar</span>
+    <span class="meta-pill mp-b">10 result states</span>
+    <span class="meta-pill mp-c">Skeleton loading</span>
+    <span class="meta-pill mp-d">Active filter chips</span>
+    <span class="meta-pill mp-e">Mobile drawer</span>
+  </div>
+
+  <div class="anatomy-grid">
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">1</span><span class="anatomy-title">Outcome statement</span></div>
+      <div class="anatomy-body">A search interface that makes finding the right item feel <strong>instant and effortless</strong> — with filters that narrow results before you even know you needed them, and zero dead-ends when results are sparse.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">2</span><span class="anatomy-title">Brand context</span></div>
+      <div class="anatomy-body">Light surface <strong>#F7F8FA</strong>. Filter sidebar <strong>#FFFFFF</strong>. Search bar prominent: 48px height, full border radius on left end, no trailing radius. Active filter chips: <strong>#E8F4FE</strong> background with <strong>#0D6EDB</strong> text and × close. Skeleton: animated shimmer using <strong>#EDEEF2 → #D4D6DF</strong>. Result count badge in DM Mono. Editorial spacing — generous gutters.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">3</span><span class="anatomy-title">Interactions</span></div>
+      <div class="anatomy-body">Search input: magnifier icon left, clear × right (only when filled), <strong>dropdown suggestion list</strong> below. Filter checkboxes: instant check state, count badge updates. Sort dropdown opens a small <strong>popover menu</strong>. Stale results during filter update show <strong>50% opacity overlay</strong> + loading bar at top. Hover on result card: subtle lift (translateY −2px, shadow deepens).</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">4</span><span class="anatomy-title">Responsive behavior</span></div>
+      <div class="anatomy-body">Desktop 1280px: fixed 280px filter sidebar, results grid right. Tablet 768px: filter sidebar collapses behind "Filters" button, results full-width. Mobile 375px: no sidebar — "Filters (3)" button opens a full-screen bottom sheet drawer with apply/clear buttons.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">5</span><span class="anatomy-title">Required sections</span></div>
+      <div class="anatomy-body"><strong>Search bar + suggestion dropdown</strong> · <strong>Active filter chips row</strong> · <strong>Filter sidebar</strong> (facet groups, range slider) · <strong>Sort + view toggle controls</strong> · <strong>Results grid</strong> (card + list variants) · <strong>Skeleton state</strong> · <strong>Empty states × 3</strong> · <strong>Pagination</strong></div>
+    </div>
+    <div class="anatomy-card" style="background:#fff8f5;border-color:rgba(200,68,10,.15);">
+      <div class="anatomy-label"><span class="anatomy-num" style="background:var(--accent);">!</span><span class="anatomy-title">Key Figma Make hints</span></div>
+      <div class="anatomy-body">Request the <strong>three empty states as a single comparison frame</strong>: (a) no query entered, (b) query with no results, (c) query + active filters with no results. Each needs different illustration, copy, and CTA — this is where UX polish lives.</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1px solid #ccc;"></div> plain text</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff3c0;"></div> brand / colors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0e0ff;"></div> interactions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0ffd8;"></div> responsive</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ffd0e0;"></div> sections</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-box-header">
+      <span class="prompt-box-label">Figma Make prompt — copy &amp; paste directly</span>
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt3')">copy prompt</button>
+    </div>
+    <div class="prompt-text" id="prompt3"><span class="pt-outcome">Design a faceted search interface that makes finding the right item feel instant and inevitable — with progressive filter narrowing, smart empty states that guide users back on track, and a layout that never loses its structure no matter how few results appear.</span>
+
+<span class="pt-comment">— BRAND CONTEXT —</span>
+<span class="pt-brand">Light professional theme. Page background #F7F8FA, left sidebar #FFFFFF with 1px right border #D4D6DF, results area #F7F8FA. Search bar: 48px height, white background, 1.5px border #D4D6DF, 8px radius left corners only (right corners squared, 0px — it abuts a search button), shadow 0 2px 6px rgba(8,12,26,0.08). Active filter chip: background #E8F4FE, border 1px solid #90C6F8, text color #0D6EDB, 9999px radius pill shape, 11px DM Sans weight 600, × close icon right. Skeleton shimmer: gradient animates 90deg from #EDEEF2 25% to #D4D6DF 50% back to #EDEEF2 75%, 200% background-size, 0.9s linear infinite. Facet count badge: background #EEF0F8, text #676E88, DM Mono 10px. Result count total: DM Mono 500 13px, text "2,347 results". Card hover state: border-color transitions to #B8BBCA, box-shadow 0 4px 14px rgba(8,12,26,0.10), transform translateY(-2px). Mood: calm, information-dense, editorially organized — like Algolia's demo search UI or Airbnb's filter sidebar.</span>
+
+<span class="pt-comment">— INTERACTIONS —</span>
+<span class="pt-interact">Search input states — show as stacked variants: Empty (placeholder "Search products, categories, SKUs…" with magnifier icon left, no X), Focused (border #0D6EDB, 3px focus ring, cursor blinking), Filled (value text visible, X clear button appears right), With Suggestions (dropdown below, max 6 suggestions, each with category label right-aligned in muted text, keyboard selection highlight in #E8F4FE). Filter checkbox states: Unchecked (empty square, label, count badge), Checked (checkbox filled #0D6EDB with checkmark, label bold), Hover (checkbox border darkens). Range price slider: dual-thumb, #0D6EDB track fill between thumbs, min/max labels at ends, current values in small chips above thumbs. Sort control: "Sort by" label + current value in a pill button (e.g., "Relevance ↕") that opens a 5-item popover positioned below-right. Results during filter update: previous results remain visible at 50% opacity, a 3px progress bar animates across the top of the results area in #0D6EDB. Pagination: previous and next buttons, numbered pages, current page filled circle #0D6EDB.</span>
+
+<span class="pt-comment">— RESPONSIVE BEHAVIOR —</span>
+<span class="pt-responsive">Desktop/1280px: Fixed 280px left sidebar (position sticky, scrolls independently). Results grid: 3-column card layout, 24px gap. Top controls bar: result count left, view toggle (grid/list) + sort right. 1280×900px frame. Tablet/768px: Sidebar hidden, replaced by "Filters" button (shows active count: "Filters · 3") that opens a right-side drawer overlay at 340px wide. Results grid becomes 2-column. Active filter chips row appears below search bar. 768×900px frame. Mobile/375px: No sidebar. "Filters (3)" button is full-width bordered button below search bar. Clicking opens a full-screen modal drawer from the bottom with filter groups in vertical accordions, and a fixed bottom bar with "Apply Filters" (primary) and "Clear all" (ghost) buttons. Results are single-column cards. 375×812px frame.</span>
+
+<span class="pt-comment">— SECTIONS —</span>
+<span class="pt-sections">Frame 1 "Search/Desktop-Results": Full 1280×900 page with sidebar filters (3 facet groups: Category checkboxes, Price range slider, Rating stars), active filter chips row ("Electronics ×", "Under $500 ×"), sort controls, result count "2,347 results", 3×3 result card grid, pagination at bottom.
+
+Frame 2 "Search/Skeleton-Loading": Same layout but result cards replaced with skeleton cards — gray animated shimmer rectangles maintaining exact same card dimensions. Sidebar facet counts replaced with skeleton badges.
+
+Frame 3 "Search/Empty-States": Three frames side-by-side in one Figma frame: (A) "Initial — no query" shows a centered search illustration, suggested categories below. (B) "No results — query only" shows "No results for 'quantumflux'" heading, spell-check suggestion "Did you mean: quantum flux?", related category links. (C) "No results — query + filters" shows "0 results for 'laptop' with current filters", list of active filters applied, prominent "Clear all filters" button + "See all 847 laptops without filters" secondary CTA.
+
+Frame 4 "Search/Mobile-375": Single column layout. Filter drawer in open state showing Category accordion (expanded) and Price accordion (collapsed). Fixed bottom Apply bar.
+
+Frame 5 "Search/Filter-Sidebar-Detail": Close-up component view of the filter sidebar showing: section header with expand/collapse, checkbox list (unchecked, checked, hover states), count badges, "Show more" expand link, range slider with dual thumbs and value chips, clear section link.</span></div>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-label">Prompt quality checklist</div>
+    <div class="check-items">
+      <div class="check-item"><span class="check-mark">✓</span> Outcome describes the feeling, not the feature</div>
+      <div class="check-item"><span class="check-mark">✓</span> Skeleton shimmer animation described exactly</div>
+      <div class="check-item"><span class="check-mark">✓</span> 3 empty states differentiated with specific copy</div>
+      <div class="check-item"><span class="check-mark">✓</span> Stale results overlay behavior specified</div>
+      <div class="check-item"><span class="check-mark">✓</span> Mobile bottom drawer with apply/clear buttons</div>
+      <div class="check-item"><span class="check-mark">✓</span> Range slider dual-thumb behavior described</div>
+      <div class="check-item"><span class="check-mark">✓</span> Reference design (Algolia, Airbnb) included</div>
+      <div class="check-item"><span class="check-mark">✓</span> All 5 frames dimensioned and named</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROMPT 04 — USER DASHBOARD
+════════════════════════════════════ -->
+<div class="section" id="s-p4">
+  <div class="prompt-header">
+    <div class="prompt-number">Figma Make Prompt · 04 of 05</div>
+    <h1 class="prompt-title">Analytics<br><em>User Dashboard</em></h1>
+    <p class="prompt-desc">The most complex frame in the set. Converts the React Suspense boundary architecture and optimistic CRUD state machine into a Figma Make prompt that generates a production-quality analytics dashboard with all widget states.</p>
+  </div>
+
+  <div class="prompt-meta-row">
+    <span class="meta-pill mp-a">Data visualization</span>
+    <span class="meta-pill mp-b">CRUD table states</span>
+    <span class="meta-pill mp-c">Live indicator</span>
+    <span class="meta-pill mp-d">Optimistic UI</span>
+    <span class="meta-pill mp-e">Panel error states</span>
+  </div>
+
+  <div class="anatomy-grid">
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">1</span><span class="anatomy-title">Outcome statement</span></div>
+      <div class="anatomy-body">An analytics dashboard where a user understands the health of their entire product in <strong>under 10 seconds</strong> — with real-time updates, actionable data tables, and chart interactions that reveal rather than obscure.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">2</span><span class="anatomy-title">Brand context</span></div>
+      <div class="anatomy-body">Dark sidebar <strong>#10152A</strong>, page background <strong>#080C1A</strong>, card surfaces <strong>#181D2E</strong>. Chart colors: primary line <strong>#378ADD</strong>, secondary <strong>#00CAAC</strong>, area fill 15% opacity. Grid lines <strong>#1E2438</strong>. Metric value font: DM Mono 700 32px. Positive delta <strong>#3DC47A</strong> green, negative delta <strong>#F87171</strong> red. "LIVE" badge pulsing green dot + text.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">3</span><span class="anatomy-title">Interactions</span></div>
+      <div class="anatomy-body">Date range picker at top-right filters <strong>all panels simultaneously</strong>. Chart hover: vertical cursor line + tooltip with values. Table row hover: background lightens, edit/delete icons reveal on right. Optimistic edit: row enters "saving" state (subtle pulse), then either confirms or shows rollback animation. LIVE badge pulses every 2s. Panel error shows contained "Retry" UI without disrupting other panels.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">4</span><span class="anatomy-title">Responsive behavior</span></div>
+      <div class="anatomy-body">Desktop 1280px: fixed left nav 64px collapsed or 240px expanded, content fills remainder. Metric cards: 4 across. Charts: 2 across. Table: full width. Tablet 768px: nav hidden (hamburger), metric cards 2 across, charts stack. Mobile 375px: single column, metrics stack, chart scrollable horizontally.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">5</span><span class="anatomy-title">Required sections</span></div>
+      <div class="anatomy-body"><strong>Top navbar</strong> (date range, refresh, live indicator) · <strong>Metric cards row</strong> (4 KPIs with delta) · <strong>Primary line chart</strong> with area fill · <strong>Secondary bar chart</strong> · <strong>CRUD data table</strong> (all row states) · <strong>Activity feed</strong> · <strong>Panel skeleton/error states</strong></div>
+    </div>
+    <div class="anatomy-card" style="background:#fff8f5;border-color:rgba(200,68,10,.15);">
+      <div class="anatomy-label"><span class="anatomy-num" style="background:var(--accent);">!</span><span class="anatomy-title">Key Figma Make hints</span></div>
+      <div class="anatomy-body">Request a <strong>staggered skeleton frame</strong>: top-left panel loaded, top-right loading, bottom panels in skeleton — this shows the React Suspense partial-load pattern visually. Also request the <strong>CRUD row as a component</strong> with four states: idle, editing, saving (optimistic), error.</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1px solid #ccc;"></div> plain text</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff3c0;"></div> brand / colors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0e0ff;"></div> interactions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0ffd8;"></div> responsive</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ffd0e0;"></div> sections</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-box-header">
+      <span class="prompt-box-label">Figma Make prompt — copy &amp; paste directly</span>
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt4')">copy prompt</button>
+    </div>
+    <div class="prompt-text" id="prompt4"><span class="pt-outcome">Design a B2B analytics dashboard where any stakeholder — technical or not — can understand the complete health of their product within 10 seconds of loading the page, and act on it directly from the same screen without navigating away.</span>
+
+<span class="pt-comment">— BRAND CONTEXT —</span>
+<span class="pt-brand">Dark theme throughout — this is a power-user tool, not a marketing surface. Page canvas #080C1A, left navigation sidebar #10152A with 1px right border #1E2438. Widget cards #181D2E, border 1px solid #2A3050, radius 12px. Chart background transparent (renders on card surface). Chart lines: primary data series #378ADD (2px stroke), secondary series #00CAAC (1.5px), tertiary #7F77DD (1.5px). Chart area fills: 15% opacity of the corresponding line color. Axis labels: DM Mono 11px, color #4D5369. Grid lines: #1E2438, 0.5px, dashed. Tooltip: #21263A background, 1px border #363C52, DM Mono 12px values. Metric card value: DM Mono 700 32px, color #EEF0F8. Metric card label: DM Sans 500 12px uppercase letter-spacing 0.08em, color #676E88. Positive delta: #3DC47A with ▲ arrow prefix. Negative delta: #F87171 with ▼ arrow prefix. LIVE indicator: 8px pulsing circle #3DC47A, "LIVE" in DM Mono 10px green beside it. Navigation active item: left 3px border #0D6EDB, background rgba(13,110,219,0.12). Mood: Bloomberg Terminal clarity, Linear app polish. Data-first, zero decoration.</span>
+
+<span class="pt-comment">— INTERACTIONS —</span>
+<span class="pt-interact">Dashboard header controls: Date range picker shows preset chips (Today / 7D / 30D / 90D / Custom) that highlight on select, all charts and metrics respond in unison. Refresh button: circular arrow icon, shows spinner then "Updated just now" caption. Chart hover behavior: a vertical hairline cursor follows mouse across chart, a tooltip rises above showing all series values at that date, with series color dots. Chart legend items: clicking toggles a series on/off with strikethrough on legend label. Table row states as component variants: Idle (default hover reveals "Edit" and "Delete" icon buttons on right with 200ms fade-in), Editing (row expands to show inline form fields with Save/Cancel buttons, other rows dim to 50%), Saving-Optimistic (row shows the new value immediately, a subtle left-border pulse animation in #0D6EDB indicates pending save), Save-Error (left border turns #F87171, "Undo" link appears replacing Save status, row color returns to old value), Deleted-Optimistic (row slides out with height:0 transition, a toast "Item deleted · Undo" appears bottom-left). Panel error state: individual widget card shows centered content "This panel is temporarily unavailable" with a "Retry" button — other panels unaffected. LIVE badge: the green dot scales 1.0→1.4→1.0 on a 2s loop.</span>
+
+<span class="pt-comment">— RESPONSIVE BEHAVIOR —</span>
+<span class="pt-responsive">Desktop/1280px: Left navigation is 240px wide (expanded), logo + nav items with icons and labels. Main content: 4 metric cards in a row (equal width), below that two charts side-by-side (60/40 split), below that full-width data table, below that activity feed. 1280×1024px frame. Tablet/768px: Navigation collapses to 64px icon-only mode (hover reveals tooltip labels). Metric cards become 2×2 grid. Charts stack vertically full-width. Table scrolls horizontally on smaller breakpoint. 768×1024px frame. Mobile/375px: Navigation hides entirely, replaced by hamburger button that opens a full-screen drawer. Metric cards stack 1×4. Charts each full-width with horizontal scroll for the time axis. Table shows first 3 columns only with "View all →" link. 375×812px frame.</span>
+
+<span class="pt-comment">— SECTIONS —</span>
+<span class="pt-sections">Frame 1 "Dashboard/Loaded-Live": Complete 1280×1024 dashboard. Top navbar (date range showing "Last 30 days", refresh button, LIVE pulsing indicator). 4 metric cards: MRR $84k ▲18.3%, Active Users 12.4k ▲6.1%, AI Acceptance Rate 98.2% ▲2.4%, Error Rate 0.3% ▼0.8%. Primary line chart "Monthly Revenue" spanning 65% width. Secondary bar chart "Deployments by Day" spanning 35% width. Below: full data table with 5 rows (mix of idle, hover-with-icons, one editing state). Activity feed column right.
+
+Frame 2 "Dashboard/Partial-Loading": Staggered Suspense state — top-left metric cards LOADED (real values), top-right metric cards LOADING (gray skeleton shimmer), primary chart LOADING (skeleton rectangle with shimmer), secondary chart LOADED, table LOADING (skeleton rows). This communicates the independent panel loading architecture.
+
+Frame 3 "Dashboard/Panel-Error": Same layout but the Primary chart panel shows the contained error state: icon + "Revenue chart unavailable" + "Retry" button — while all other panels display normally. The error is contained within its card, not a full-page error.
+
+Frame 4 "Dashboard/CRUD-Row-States": Full-width frame showing the data table with all four row states stacked: (1) Idle row with values, (2) Hover row with Edit/Delete icons revealed, (3) Editing row with inline form fields expanded, (4) Saving-Optimistic row with #0D6EDB left pulse, (5) Error row with #F87171 left border and Undo link.
+
+Frame 5 "Dashboard/Mobile-375": Single-column mobile view. Show the hamburger nav drawer in its open state as an overlay. Metric cards stacked. Line chart full-width with horizontal scroll indicator. Summary of table (3 columns, 3 rows) with "View full table →" link.</span></div>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-label">Prompt quality checklist</div>
+    <div class="check-items">
+      <div class="check-item"><span class="check-mark">✓</span> Outcome is measurable ("10 seconds")</div>
+      <div class="check-item"><span class="check-mark">✓</span> All chart visual specs (line width, opacity, axis)</div>
+      <div class="check-item"><span class="check-mark">✓</span> LIVE badge animation described precisely</div>
+      <div class="check-item"><span class="check-mark">✓</span> 5 CRUD row states as component variants</div>
+      <div class="check-item"><span class="check-mark">✓</span> Partial-loading Suspense frame requested</div>
+      <div class="check-item"><span class="check-mark">✓</span> Panel-level error vs page-level error distinguished</div>
+      <div class="check-item"><span class="check-mark">✓</span> Optimistic delete slide-out animation specified</div>
+      <div class="check-item"><span class="check-mark">✓</span> Navigation collapsed/expanded states both described</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROMPT 05 — AUTH FLOW
+════════════════════════════════════ -->
+<div class="section" id="s-p5">
+  <div class="prompt-header">
+    <div class="prompt-number">Figma Make Prompt · 05 of 05</div>
+    <h1 class="prompt-title">Auth Flow<br><em>Login · Signup · Reset</em></h1>
+    <p class="prompt-desc">Converts the full 12-state auth state machine — including OAuth, MFA challenge, brute-force lockout, and token expiry — into a Figma Make prompt generating a complete, secure-feeling auth UI system.</p>
+  </div>
+
+  <div class="prompt-meta-row">
+    <span class="meta-pill mp-a">Login · Signup</span>
+    <span class="meta-pill mp-b">OAuth SSO buttons</span>
+    <span class="meta-pill mp-c">MFA challenge</span>
+    <span class="meta-pill mp-d">Lockout countdown</span>
+    <span class="meta-pill mp-e">12 named states</span>
+  </div>
+
+  <div class="anatomy-grid">
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">1</span><span class="anatomy-title">Outcome statement</span></div>
+      <div class="anatomy-body">An authentication UI that a user can complete in <strong>under 30 seconds</strong> on their first visit, and under 10 seconds on return — one that feels <strong>secure without being paranoid</strong>, and handles every error state gracefully.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">2</span><span class="anatomy-title">Brand context</span></div>
+      <div class="anatomy-body">Split layout: left panel brand/illustration in <strong>#080C1A</strong> dark with subtle geometric mesh pattern. Right panel white <strong>#FFFFFF</strong> with form. Logo top-left of right panel. Auth card max-width 400px, centered. "Continue with Google" button: white bg, 1px border #D4D6DF, Google logo, Outfit 500 15px. MFA code input: monospaced 6-digit OTP boxes, each 48×56px, 8px gap. Lockout timer: DM Mono, large countdown display.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">3</span><span class="anatomy-title">Interactions</span></div>
+      <div class="anatomy-body">Password field toggle shows/hides password (eye icon). Login submit: button spins, fields lock. Wrong credentials: form shakes animation indicator, attempt counter appears below button ("2 of 5 attempts remaining"). Lockout: all fields disabled, countdown timer visible, button becomes gray "Locked — 12:43 remaining". MFA boxes: auto-advance on digit entry, backspace moves backward, paste auto-fills all 6 boxes.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">4</span><span class="anatomy-title">Responsive behavior</span></div>
+      <div class="anatomy-body">Desktop 1280px: split 50/50 — dark brand panel left with product screenshot/illustration, white auth panel right. Tablet 768px: brand panel hidden, auth panel centered with 40px horizontal padding. Mobile 375px: same as tablet but logo moves inside the form area at top, form fields full-width, SSO buttons stack vertically.</div>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-label"><span class="anatomy-num">5</span><span class="anatomy-title">Required sections</span></div>
+      <div class="anatomy-body"><strong>Brand panel</strong> (left, dark) · <strong>Form panel</strong> (right, white) · <strong>SSO buttons</strong> · <strong>Divider "or"</strong> · <strong>Email/password fields</strong> · <strong>Login CTA</strong> · <strong>MFA challenge frame</strong> · <strong>Lockout frame</strong> · <strong>Reset flow frames</strong> × 3 · <strong>Email verification sent</strong></div>
+    </div>
+    <div class="anatomy-card" style="background:#fff8f5;border-color:rgba(200,68,10,.15);">
+      <div class="anatomy-label"><span class="anatomy-num" style="background:var(--accent);">!</span><span class="anatomy-title">Key Figma Make hints</span></div>
+      <div class="anatomy-body">Auth flows have many states that look nearly identical. Ask Figma Make to produce a <strong>state flow overview frame</strong> — all auth screens at thumbnail scale connected with labeled arrows. This becomes the developer handoff reference map for the state machine.</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1px solid #ccc;"></div> plain text</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff3c0;"></div> brand / colors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0e0ff;"></div> interactions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c0ffd8;"></div> responsive</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ffd0e0;"></div> sections</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-box-header">
+      <span class="prompt-box-label">Figma Make prompt — copy &amp; paste directly</span>
+      <button class="copy-btn" onclick="copyPrompt(this, 'prompt5')">copy prompt</button>
+    </div>
+    <div class="prompt-text" id="prompt5"><span class="pt-outcome">Design a complete authentication UI system that a first-time user can complete in under 30 seconds and a returning user in under 10 — one that handles every failure mode gracefully and communicates security without creating anxiety. This is the first screen users see; it sets the trust tone for everything that follows.</span>
+
+<span class="pt-comment">— BRAND CONTEXT —</span>
+<span class="pt-brand">Split-screen layout: left panel #080C1A with a subtle geometric grid pattern (thin lines #1E2438 at 45deg, 40px spacing, 30% opacity) and an abstract product illustration or dashboard screenshot at 70% opacity — the brand mood: sophisticated, trustworthy, data-intelligent. Right panel pure #FFFFFF, the form lives here. Right panel form area: max-width 400px, auto margin, padding 48px 40px. Logo: top-left of right panel, "Syne" 800 in #0D6EDB + dark text. Input fields: 40px height, 1.5px border #D4D6DF, 8px radius, "Outfit" 400 15px placeholder, hover darkens border to #B8BBCA, focus border #0D6EDB with 3px rgba(13,110,219,0.25) ring. Primary button: full width, 40px height, #0D6EDB background, white "Outfit" 600 15px text, 8px radius. Divider with "or" text: 1px #D4D6DF lines flanking "or" in 13px #9096AC center. SSO buttons: white background, 1px #D4D6DF border, 40px height, provider logo 20px left, "Continue with Google" in "Outfit" 500 14px #21263A. MFA OTP input: 6 individual 48×56px squares, 8px gap, 8px radius, "DM Mono" 700 24px centered, active box has #0D6EDB border. Lockout display: large "12:43" in "Syne" 700 48px centered. Mood: the auth screens should feel like Notion, Linear, or Vercel login — clean confidence, not bank paranoia.</span>
+
+<span class="pt-comment">— INTERACTIONS —</span>
+<span class="pt-interact">Password field: trailing eye icon toggles password visibility (open eye = showing, closed eye = hidden), icon is 16px in #9096AC. Show field in both states as variants. Login submit button states as variants: Default (blue, "Sign in"), Loading (spinner replaces text, field locked), Error-Credential (button red flash returns to default, "Incorrect email or password" inline error beneath both fields, a "2 of 5 attempts remaining" caption in 12px #D97706 amber beneath the error). Lockout state: all inputs have disabled styling (40% opacity, not-allowed cursor), button becomes gray #B8BBCA "Account locked", beneath it a large countdown timer "12:43" in DM Mono 700 and caption "Too many attempts. Try again in 12 minutes." MFA boxes: show auto-advance behavior indicator (box 3 filled, box 4 active with cursor). Paste trigger: all 6 boxes fill simultaneously. Incorrect MFA: boxes shake animation, red border on all 6, "Incorrect code · 2 attempts remaining" beneath. Resend link: normal state "Resend code", cooldown state "Resend in 54s" in muted gray (non-clickable). Password reset email sent screen: large envelope icon illustration, headline, "Didn't receive it? Resend email" link with 60s cooldown.</span>
+
+<span class="pt-comment">— RESPONSIVE BEHAVIOR —</span>
+<span class="pt-responsive">Desktop/1280px: Exact 50/50 split, brand panel left 640px, form panel right 640px. Brand panel: logo top-left, product value proposition headline in Syne 700 40px white, 3 bullet points with teal checkmarks, product screenshot/illustration centered. Form panel: logo, form centered vertically with generous whitespace. 1280×900px frame. Tablet/768px: Brand panel disappears entirely. Form panel takes full width, form card max-width 440px centered horizontally with 40px vertical padding from viewport edges. Logo centered at top of form panel. 768×900px frame. Mobile/375px: same as tablet but form card has 16px horizontal padding. SSO buttons stack vertically with 10px gap. Form labels and fields full-width. No horizontal field groupings (e.g. first/last name stack instead of side-by-side). 375×812px frame.</span>
+
+<span class="pt-comment">— SECTIONS (12 named frames) —</span>
+<span class="pt-sections">Frame 1 "Auth/Login-Default": Desktop split. Left brand panel with illustration. Right: logo, "Welcome back" h2, Google + GitHub SSO buttons, or divider, email field, password field (with show/hide), "Forgot password?" link right-aligned, Sign In button, "Don't have an account? Sign up" footer link.
+
+Frame 2 "Auth/Login-Error": Same layout but "Incorrect email or password" error message below password field, both fields have #DC2626 border, "2 of 5 attempts remaining" amber caption below error, button returned to default blue.
+
+Frame 3 "Auth/Login-Loading": Submit button replaced by spinner, all fields disabled overlay.
+
+Frame 4 "Auth/Login-Lockout": All inputs disabled (40%), button gray with lock icon "Account locked", centered countdown "12:43" in large DM Mono below button, amber "Too many failed attempts" explanation.
+
+Frame 5 "Auth/MFA-Challenge": Clean frame — "Two-step verification" h2, "Enter the 6-digit code from your authenticator app" body, 6 OTP boxes (showing digits in first 3, cursor in 4th, empty 5–6), "Verify" primary button, "Resend code · 54s" muted link, "Back to login" ghost link.
+
+Frame 6 "Auth/Signup-Default": Desktop split, right panel: "Create your account" h2, SSO buttons, or divider, First + Last name fields (side-by-side), Work email, Password field with strength meter bar (4 segments: weak/fair/good/strong), "By signing up you agree to…" checkbox, "Create account" primary button.
+
+Frame 7 "Auth/Email-Verify-Sent": Clean centered panel: large envelope SVG illustration, "Check your inbox" h2, "We sent a verification link to j****@company.com" body, "Resend email" link (normal state), "Open Gmail →" shortcut button (optional).
+
+Frame 8 "Auth/Reset-Request": Simple frame: "Forgot your password?" h2, single email field, "Send reset link" primary button, "Back to sign in" link. Note below: "We'll always show this message whether the email exists or not" as a design annotation.
+
+Frame 9 "Auth/Reset-Sent": Same as Email-Verify-Sent but copy says "We sent a password reset link to…" — always shown regardless of whether email matched, per security requirements.
+
+Frame 10 "Auth/Reset-Form": "Create new password" h2, New password field with strength meter, Confirm password field, "Reset password" button, expiry notice "This link expires in 15 minutes" in amber 12px.
+
+Frame 11 "Auth/Reset-Complete": Success state — green checkmark circle, "Password updated" h2, "You can now sign in with your new password" body, "Sign in" primary button, no other links (prevent confusion).
+
+Frame 12 "Auth/State-Map": Full-width overview frame — all 11 screens at 25% scale arranged in a flow diagram with labeled arrows showing state transitions: Login → MFA, Login → Lockout, Signup → Email Verify, Forgot → Reset Sent → Reset Form → Reset Complete. This serves as the developer state machine handoff reference.</span></div>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-label">Prompt quality checklist</div>
+    <div class="check-items">
+      <div class="check-item"><span class="check-mark">✓</span> Outcome is measurable (30s first-time, 10s return)</div>
+      <div class="check-item"><span class="check-mark">✓</span> Security-forward copy (lockout UX, no enumeration)</div>
+      <div class="check-item"><span class="check-mark">✓</span> MFA OTP box exact dimensions (48×56px)</div>
+      <div class="check-item"><span class="check-mark">✓</span> Lockout countdown in DM Mono 700 48px</div>
+      <div class="check-item"><span class="check-mark">✓</span> 12 named frames covering full state machine</div>
+      <div class="check-item"><span class="check-mark">✓</span> State map overview frame for dev handoff</div>
+      <div class="check-item"><span class="check-mark">✓</span> Brand panel grid pattern technically described</div>
+      <div class="check-item"><span class="check-mark">✓</span> Reference brands (Notion, Linear, Vercel) cited</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (id !== 'overview') {
+    document.querySelectorAll('.ov-card').forEach(c => c.classList.remove('active'));
+    const idx = ['p1','p2','p3','p4','p5'].indexOf(id);
+    if (idx >= 0) document.querySelectorAll('.ov-card')[idx]?.classList.add('active');
+  }
+}
+
+function copyPrompt(btn, id) {
+  const el = document.getElementById(id);
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'copy prompt'; btn.classList.remove('copied'); }, 2500);
+  });
+}
+</script>
+</body>
+</html>
